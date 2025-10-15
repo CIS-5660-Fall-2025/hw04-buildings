@@ -1,5 +1,30 @@
 # CIS 5660 HW04 Procedural Buildings
 
+## Target Building
+
+![](img/ref1.png)
+
+![](img/ref2.png)
+
+![](img/ref3.png)
+
+Building from Favela in Rainbow Six.
+
+Main architectural features:
+
+- Stacked 3-4 floors with slightly irregular widths and offsets; some floors step back or overhang the street.
+- Sun-faded painted stucco, exposed brick patches, and concrete trims; strong accent colors (teal, ochre, terracotta, lime).
+- Small, repeated windows with metal bars/grilles, AC units, and mismatched shutters.
+- Shallow balconies with simple metal railings; continuous horizontal ledge/trim separating floors.
+
+Main assests:
+- Doors
+- Windows
+- Balcony kits
+- Wall segments
+- AC condenser
+- Shop canopies
+
 ## Project Overview
 In this homework you’ll gain more experience with tool creation and loops. The core of this homework will be following a Procedural House tutorial to create a multi-floor building generator. The tutorial is linked here: 
 https://www.youtube.com/watch?v=uIe97023sDk&t=979s&ab_channel=SimonHoudini 
