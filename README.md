@@ -1,4 +1,9 @@
 # CIS 5660 HW04 Procedural Buildings
+
+## Final Result:
+[![Watch the video](https://img.youtube.com/vi/n3rqT2c2tdE/maxresdefault.jpg)](https://youtu.be/n3rqT2c2tdE)
+[Watch this video on YouTube](https://youtu.be/n3rqT2c2tdE)
+
 ## Project Overview
 ## Part 0: Project Planning:
 For my references, I chose a cyberpunk/brutalist building style. <br>
