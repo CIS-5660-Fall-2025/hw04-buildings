@@ -1,54 +1,126 @@
-# CIS 5660 HW04 Procedural Buildings
+# Procedural Building Generation
 
-## Project Overview
-In this homework you’ll gain more experience with tool creation and loops. The core of this homework will be following a Procedural House tutorial to create a multi-floor building generator. The tutorial is linked here: 
-https://www.youtube.com/watch?v=uIe97023sDk&t=979s&ab_channel=SimonHoudini 
+For this project I used Houdini to create a procedural walking golem that can move around on a terrain.
+The golem has a building on top of it that can be fully customized and infinitely expanded by the user.
 
-## Part 0: Setup and Planning 
-### SideFX Labs 
-The tutorial requires some nodes from SideFX Labs. If you haven’t already installed it, you can do so at the “Labs/Packages” tab of the Houdini Launcher.  
+## Showcase
 
-### Project Planning
-Before you begin on this project, skim through the tutorial and then pick a building type/style you’d like to emulate (either from photos or concept art). You should watch the entirety of the tutorial  before committing to a style so you can pick something that is manageable and will be achievable using the techniques in the tutorial.  
-Of course, you’re welcome to adapt the setup to support additional logic/features to match your style, and particularly complex additions could merit extra credit :) On the other hand, if you’re newer to Houdini and want to stick relatively close to the tutorial, that’s okay too. Just be sure to think through what changes your chosen buildings will require (additional assets? different placement logic?) before diving into the project so you don’t bite off more than you can chew.  
-Make sure the include the reference you select in your README, and don’t forget to credit your sources.  
-Here are a few examples of possible building styles that could be a decent fit for inspiration:
-CIS 5660 HW03 Procedural Building 1 
-https://www.behance.net/gallery/23773965/ISOBuilding-concept-art 
+Screenshot
+![](img/c3.png)
 
-https://polycount.com/discussio 
-low-poly-building
-https://www.artstation.com/artwork/m6xYy 
+Demo Video 1
 
-## Part 1: Box Stacking HDA
-First, start by following the tutorial to make a simple HDA that stacks boxes on each other.  Important note about HDA creation:  
-Creating an HDA saves a .hda file at the location you specify with the definition of your HDA. Be sure to submit this .hda file along with your .hip file so we can see the contents of your tool.  
-Alternatively, when you save your HDA you can choose the “Embedded in HIP File” option (rather than specifying the path), and the hda definition will be automatically embedded in your hip file (and no additional files will be needed with submission).  
+https://github.com/user-attachments/assets/f3e3c42f-4b79-40f3-a774-dc6bee08437b
 
-## Part 2: Add Details
-Next, Simon adds details to the boxes to create floors by refiing the shape and adding details like windows, doors, and balconies.  
-Create your own models for windows, doors, and balconies based on your chosen style using Houdini. For each of the three types, create a Null “control” node with parameters that affect your window/door/balcony output (similar to how we made a control node for the jellyfish).  
-You should have parameters to drive the width and height of the doors, windows, and balconies, as well as at least one other parameter of your choosing on each one (ex: double vs single doors, windows with and without shutters, and type of balcony railing). Apart from that, you can go as simple or complex as you like!  
-Then follow Simon’s setup to integrate your windows, doors, and balconies into your buildings.  
-CIS 5660 HW03 Procedural Building 2 
+Demo Video 2
 
-## Part 3: Pillars and Border
-Continue following the tutorial to add pillars and borders to each floor. 
+https://github.com/user-attachments/assets/eada97bc-975a-4140-844d-1a462161f83e
 
-## Part 4: Supports
-Continue following the tutorial to add supports to floors that overhang other floors.  
-(Optional) Extra Credit 
-Throughout the tutorial, Simon mentions ways you could extend his project setup. Implement any of his suggestions: 
-More complex logic for creating supports (handle different length supports differently) Add more parameters to the user interface (for example, x and z offset options) UV and shade your models 
-Add a “manual node” where users can control detail placement manually 
-Add additional types of feature models (like fire escapes or chimneys). Note that, depending on what you choose, you might need to add new logic to integrate them into your building (ex: chimneys go on top instead of being chained on the side, fire escapes should be on one side of the building and go all the way down). We’ll award more extra credit accordingly.  
-Add some flair to your scene by dressing together multiple buildings or additional procedural props or background elements 
-Render your scene 
+## Inspiration and Reference
 
-## Submission
-Update your README with 
-A description of your project 
-A video of your building tool in action 
-Create a pull request to this repository 
-Submit your Houdini file to Canvas along with a link to your pull request 
-IMPORTANT NOTE: make sure your HDA is either embedded in the HIP file or included with your submission (see the instructions under “Part 1: Box Stacking HDA” for additional details).
+The design and the concept is based on the Walking Mausoleum from Elden Ring, A walking entity that roams around the world and will turn into a permanent landmark when defeated.
+
+![](ref/walk1.jpg)
+![](ref/walk2.jpg)
+
+## User Control
+
+The user is able to control various aspects of the golem as shown below:
+
+![](img/gui0.png)
+
+## Implementation
+
+All the features, including the 3D assets, are fully created using Houdini.
+
+Screenshot of node network:
+
+![](img/gui1.png)
+
+## Breakdown
+
+The building on the golem is created by stacking multiple floors on top of eachother. each level has a basic polygon cylinder as its base shape, and then the following components are added on top:
+
+- Borders & Decoration
+Placed at the top edge and bottom edge of the level, with optional decoration shapes on top.
+![](img/f1.png)
+
+- Pillars & Decoration
+Placed on the side edges of the level, the decoration on top includeds a extremly simplified squab mesh.
+![](img/f3.png)
+
+- Procedurally placed assets
+Sampled from a preset of 3 different decoration models, all also modeled in houdini.
+![](img/f2.png)
+
+- Support sturctures
+Curved beams that connect to the floor below, only generated if the size difference is appropreate.
+![](img/f16.png)
+
+- Stacking
+At the end, all floors are stacked on top of eachother.
+![](img/f4.png)
+
+- Golem Body
+A simple base for the golems body, fractured into smaller rocks using a voronoi pattern.
+![](img/f10.png)
+
+- Bell
+procedurally modeled Bell under the golems body, it is also animated based on a simple string simulation.
+![](img/f13.png)
+
+- Trees
+Placed at the side of the golem's body, based on a user defined count, created with L-Systems.
+![](img/f11.png)
+
+- Golem Leg
+Created with the same voronoi pattern like the main body, leg count is based on user input.
+![](img/f6.png)
+
+- Skulls 
+Human skulls are scattered at the base on the golem's legs for decoration based on the in-game design. 
+![](img/f5.png)
+
+- Skeleton
+The legs are then rigged procedurally and deformed based on a procedurally generated skeleton.
+![](img/f7.png)
+![](img/f8.png)
+
+- IK Movement
+The skeleton can then move around a defined path on other geometry using Inverse Kinematics;
+![](img/f9.png)
+
+The golem will them match the pose of the skeleton and walk on the terrain.
+![](img/f14.png)
+
+- Particle System
+When the golem's leg steps on the ground, particles are spawned in the animation.
+![](img/f15.png)
+
+## Past Submission Content
+
+### Submission2:
+
+Created the basic shape of the structure. Added a fully functioning building generation tool with border, pillars, simple assets and support. there are toggles for border and pillar decorations and it also supports different sided polygons for every floor.
+
+![](img/s3.png)
+
+![](img/s2.png)
+
+### Submission 1
+
+A very basic building tool based on Simon's tutorial (https://www.youtube.com/watch?v=uIe97023sDk&t=979s&ab_channel=SimonHoudini)
+
+![](img/s0.png)
+
+## Future Improvement
+
+This was a really fun project! If given more time, here are the main details that I would still want to improve on:
+ - Improve visuals on rocks to look more realistic
+ - physics on plants: have them shake when golem steps
+ - optimization (current implementation runs slow!)
+
+## Contact
+Contact over discord is prefered for any questions!
+
+id: @nebulirion 
